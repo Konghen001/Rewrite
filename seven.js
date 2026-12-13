@@ -8,6 +8,7 @@
 [rewrite_local]
 ^https?:\/\/api\.sevenworkouts\.com\/api\/v2\/verify-purchases url script-response-body https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/seven.js
 ^https?:\/\/api\.sevenworkouts\.com\/api\/v1\/buyers\/[^\/]+\/subscription-purchases(?:\?|$) url script-response-body https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/seven.js
+^https?:\/\/api\.sevenworkouts\.com\/api\/v1\/account\/subscription-purchases(?:\?|$) url script-response-body https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/seven.js
 
 
 [mitm]
