@@ -105,28 +105,28 @@ scriptings:
   - http_response:
       name: Keep_Custom_People
       match: ^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$
-      script_url: keep_custom.js
+      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep.js
       max_size: -1
       timeout: 60
       body_required: true
   - http_response:
       name: Keep_Custom_BasicConfig
       match: ^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic
-      script_url: keep_custom.js
+      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep.js
       max_size: -1
       timeout: 60
       body_required: true
   - http_response:
       name: Keep_Custom_CourseFeed
       match: ^https?:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/course
-      script_url: keep_custom.js
+      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep.js
       max_size: -1
       timeout: 60
       body_required: true
   - http_response:
       name: Keep_Custom_Preview
       match: ^https?:\/\/api\.gotokeep\.com\/.*\/(start|preview)
-      script_url: keep_custom.js
+      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep.js
       max_size: -1
       timeout: 60
       body_required: true
