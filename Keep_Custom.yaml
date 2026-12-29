@@ -2,24 +2,19 @@ name: Keep 界面高度自定义精简
 description: 基于墨鱼规则改写，支持通过环境变量开关自由定制底部菜单与去广告项
 
 # =====================================================================
-# 自定义开关说明（在 Egern 模块设置中可直接修改）：
+# 自定义开关说明（在 Egern 模块设置 -> 环境变量 中可直接修改）：
 # "true"  = 开启精简 / 隐藏该元素
 # "false" = 保留原样 / 放行该元素
 # =====================================================================
 env:
-  # --- 底部导航栏定制 ---
   HIDE_TAB_MALL: "true"                # 隐藏底部【商城/装备】
   HIDE_TAB_PRIME: "true"               # 隐藏底部【会员】
   HIDE_TAB_COMMUNITY: "false"          # 隐藏底部【社区/发现】（默认放行，不精简过度）
   HIDE_TAB_COURSE: "false"             # 隐藏底部【课程】（默认放行）
   HIDE_TAB_OTHER: "true"               # 隐藏其他活动推广类底部图标
-
-  # --- 首页与个人页精简 ---
-  FORCE_MINIMAL_HOME_TABS: "false"     # 强制把首页顶部替换为仅【推荐/会员】（默认关闭，保留原版顶栏）
+  FORCE_MINIMAL_HOME_TABS: "false"     # 强制把首页顶部替换为仅【推荐/会员】（默认保留原版顶栏）
   MY_REMOVE_FLOATING: "true"           # 去除【我的】页面右下角悬浮广告球
   MY_REMOVE_MEMBER: "false"            # 去除【我的】页面会员横幅卡片（默认保留）
-
-  # --- 课程页净化 ---
   FEED_REMOVE_COMMON_CONTAINER: "true" # 去除课程页推广容器
   FEED_REMOVE_LIVE: "true"             # 去除课程页直播入口
   COURSE_REMOVE_RECOMMEND: "true"      # 去除课程详情页底部推荐
