@@ -38,7 +38,7 @@ try {
 
   // 4. 课程详情与预览解锁 (preview)
   else if (url.includes("preview") && obj.data) {
-    if (isHide("course_hide_recommend", "true") && obj.data.detailSections) {
+    if (isHide("course_hide_recommend", "false") && obj.data.detailSections) {
       obj.data.detailSections = Object.values(obj.data.detailSections).filter(
         (e) => e.sectionType !== "recommendation"
       );
@@ -52,8 +52,8 @@ try {
   // 5. 课程信息流精简 (twins/v4/feed/course)
   else if (url.includes("twins/v4/feed/course") && obj.data && obj.data.modules) {
     obj.data.modules = Object.values(obj.data.modules).filter((e) => {
-      if (isHide("feed_hide_promo", "true") && e.code === "homepageCommonContainer") return false;
-      if (isHide("feed_hide_live", "true") && e.code === "homepageLive") return false;
+      if (isHide("feed_hide_promo", "false") && e.code === "homepageCommonContainer") return false;
+      if (isHide("feed_hide_live", "false") && e.code === "homepageLive") return false;
       return true;
     });
   }
@@ -61,14 +61,13 @@ try {
   // 6. 底部导航栏与首页顶栏精细定制 (config/v3/basic)
   else if (url.includes("config/v3/basic") && obj.data) {
     if (obj.data.bottomBarControl && obj.data.bottomBarControl.tabs) {
-      obj.data.bottomBarControl.defaultTab = "home";
+      
       obj.data.bottomBarControl.tabs = Object.values(obj.data.bottomBarControl.tabs).filter((tab) => {
         const type = (tab.tabType || "").toLowerCase();
         const name = (tab.name || tab.title || "").toLowerCase();
 
-        // 核心三项永久保留：首页(home)、运动(dynamic_sports)、我(personal)
-        if (type === "home" || type === "dynamic_sports" || type === "personal") return true;
-
+        // 核心三项永久保留：首页(home)、我的运动(new_sports)、我(personal)
+        if (["home", "new_sports", "personal"].includes(type)) return true;
         // 其余底部菜单按开关独立控制
         if (type.includes("mall") || name.includes("商城") || name.includes("装备")) {
           return !isHide("tab_hide_mall", "true");
