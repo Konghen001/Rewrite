@@ -90,7 +90,7 @@ scriptings:
 - http_response:
     name: Keep Custom UI
     match: ^https?:\/\/api\.gotokeep\.com\/(?:athena\/v\d\/people\/my$|config\/v\d\/basic|twins\/v4\/feed\/course|.*\/(?:start|preview))
-    script_url: keep_custom.js
+    script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js
     env:
       _compat.$argument: tab_hide_mall=true&tab_hide_prime=true&tab_hide_community=false&tab_hide_course=false&tab_hide_other=true&home_minimal_tabs=false&mine_hide_floating=true&mine_hide_member=false&feed_hide_promo=true&feed_hide_live=true&course_hide_recommend=true&course_unlock_preview=true
     max_size: -1
