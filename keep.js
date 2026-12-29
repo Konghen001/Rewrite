@@ -5,7 +5,7 @@
 
 export default async function (ctx) {
   const url = ctx.request.url;
-  let body = await ctx.response.text();
+  let body = await ctx.response.text(); 
 
   // 从 ctx.env 读取环境变量，未设置时按默认值生效
   const env = ctx.env || {};
