@@ -1,4 +1,4 @@
-name: Keep 界面高度自定义精简
+name: Keep界面高度自定义精简
 description: 移除开屏弹窗广告、搜索热词、我的悬浮球与课程推广；底部导航栏及非广告模块提供 11 个独立开关，在模块参数中修改为 false 即可恢复显示
 compat_arguments:
   tab_hide_mall: 'true'
