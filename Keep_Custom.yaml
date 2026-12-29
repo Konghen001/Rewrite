@@ -13,7 +13,7 @@ compat_arguments:
   feed_hide_live: 'true'
   course_hide_recommend: 'true'
   course_unlock_preview: 'true'
-compat_arguments_desc: '全部12个开关统一逻辑：true=隐藏，false=保留（tab_hide_mall=隐藏商城, tab_hide_prime=隐藏会员, tab_hide_community=隐藏社区, tab_hide_course=隐藏课程, tab_hide_other=隐藏其他推广图标, home_minimal_tabs=简化首页顶栏, mine_hide_floating=隐藏我的悬浮球, mine_hide_member=隐藏我的会员卡, feed_hide_promo=隐藏课程推广, feed_hide_live=隐藏课程直播, course_hide_recommend=隐藏课程推荐, course_unlock_preview=解锁课程预览）'
+compat_arguments_desc: '全部12个开关统一逻辑：true=隐藏，false=保留（tab_hide_mall=隐藏商店/商城, tab_hide_prime=隐藏会员, tab_hide_community=隐藏社区, tab_hide_course=隐藏课程, tab_hide_other=隐藏其他推广图标, home_minimal_tabs=简化首页顶栏, mine_hide_floating=隐藏我的悬浮球, mine_hide_member=隐藏我的会员卡, feed_hide_promo=隐藏课程推广, feed_hide_live=隐藏课程直播, course_hide_recommend=隐藏课程推荐, course_unlock_preview=解锁课程预览）'
 dns: {}
 rewrites:
 - match: ^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp
@@ -88,8 +88,38 @@ rewrites:
       body: ' '
 scriptings:
 - http_response:
-    name: Keep Custom UI
-    match: ^https?:\/\/api\.gotokeep\.com\/(?:athena\/v\d\/people\/my$|config\/v\d\/basic|twins\/v4\/feed\/course|.*\/(?:start|preview))
+    name: Keep My Page
+    match: ^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$
+    script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js
+    env:
+      _compat.$argument: tab_hide_mall=true&tab_hide_prime=true&tab_hide_community=false&tab_hide_course=false&tab_hide_other=true&home_minimal_tabs=false&mine_hide_floating=true&mine_hide_member=false&feed_hide_promo=true&feed_hide_live=true&course_hide_recommend=true&course_unlock_preview=true
+    max_size: -1
+    timeout: 30
+    body_required: true
+    binary_body: false
+- http_response:
+    name: Keep Basic Config
+    match: ^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic
+    script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js
+    env:
+      _compat.$argument: tab_hide_mall=true&tab_hide_prime=true&tab_hide_community=false&tab_hide_course=false&tab_hide_other=true&home_minimal_tabs=false&mine_hide_floating=true&mine_hide_member=false&feed_hide_promo=true&feed_hide_live=true&course_hide_recommend=true&course_unlock_preview=true
+    max_size: -1
+    timeout: 30
+    body_required: true
+    binary_body: false
+- http_response:
+    name: Keep Course Feed
+    match: ^https?:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/course
+    script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js
+    env:
+      _compat.$argument: tab_hide_mall=true&tab_hide_prime=true&tab_hide_community=false&tab_hide_course=false&tab_hide_other=true&home_minimal_tabs=false&mine_hide_floating=true&mine_hide_member=false&feed_hide_promo=true&feed_hide_live=true&course_hide_recommend=true&course_unlock_preview=true
+    max_size: -1
+    timeout: 30
+    body_required: true
+    binary_body: false
+- http_response:
+    name: Keep Start Preview
+    match: ^https?:\/\/api\.gotokeep\.com\/.*\/(start|preview)
     script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js
     env:
       _compat.$argument: tab_hide_mall=true&tab_hide_prime=true&tab_hide_community=false&tab_hide_course=false&tab_hide_other=true&home_minimal_tabs=false&mine_hide_floating=true&mine_hide_member=false&feed_hide_promo=true&feed_hide_live=true&course_hide_recommend=true&course_unlock_preview=true
