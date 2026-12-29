@@ -1,20 +1,25 @@
-name: Keep 界面高度自定义精简
-description: 基于墨鱼规则改写，支持在脚本环境变量中自由定制底部菜单与去广告项
+name: Keep 界面高度自定义精简（单文件版）
+description: 无需外部JS，通过模块参数自由控制底部菜单、首页顶栏与广告净化
 
-dns: {}
+# =====================================================================
+# 模块可视化参数（在 Egern 模块设置中可直接修改）
+# "true" = 开启精简/隐藏，"false" = 保留原样
+# =====================================================================
+compat_arguments:
+  HIDE_MALL: "true"               # 隐藏底部【商城】
+  HIDE_PRIME: "true"              # 隐藏底部【会员】
+  HIDE_COMMUNITY: "false"         # 隐藏底部【社区/发现】（默认保留）
+  HIDE_COURSE: "false"            # 隐藏底部【课程】（默认保留）
+  HIDE_OTHER_TABS: "true"         # 隐藏其他活动推广底部图标
+  MINIMAL_HOME_TABS: "false"      # 强制简化首页顶部标签（默认保留原版）
+  HIDE_MY_FLOATING: "true"        # 隐藏【我的】右下角悬浮广告球
+  HIDE_MY_MEMBER: "false"         # 隐藏【我的】会员卡片（默认保留）
+  HIDE_FEED_PROMO: "true"         # 隐藏课程页推广与直播模块
+  UNLOCK_PREVIEW: "true"          # 去除课程详情推荐并解锁预览
 
 rewrites:
-  - match: ^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/running\/v\d\/home\/dialog
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide
+  # 1. 开屏与弹窗广告拦截
+  - match: ^https?:\/\/(api|kad)\.gotokeep\.com\/(guide-webapp\/v\d\/popup\/getPopUp|running\/v\d\/home\/dialog|kprime\/v\d\/popups\/primeGuide|op-engine-webapp\/v\d\/ad|cauchy\/growth\/init|ads\/v\d\/ads\/preload|training\/box\/config|anno\/v\d\/upgrade\/check)
     actions:
       - respond:
           status: 200
@@ -24,79 +29,70 @@ rewrites:
       - respond:
           status: 200
           body: ' '
-  - match: ^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/cauchy\/growth\/init
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/training\/box\/config
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/anno\/v\d\/upgrade\/check
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotHashtag\/list
-    actions:
-      - respond:
-          status: 200
-          body: ' '
-  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list
+
+  # 2. 搜索框热词榜单清理
+  - match: ^https?:\/\/api\.gotokeep\.com\/search\/v\d\/(default\/keyword|hotword|hotHashtag|hotCourse)\/list
     actions:
       - respond:
           status: 200
           body: ' '
 
-scriptings:
-  - http_response:
-      name: Keep_UI_Customizer
-      match: ^https?:\/\/api\.gotokeep\.com\/(athena\/v\d\/people\/my$|config\/v\d\/basic|twins\/v4\/feed\/course|.*\/(start|preview))
-      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep.js
-      max_size: -1
-      timeout: 60
-      body_required: true
-      env:
-        # "true" = 开启精简/隐藏，"false" = 保留原样
-        HIDE_TAB_MALL: "true"
-        HIDE_TAB_PRIME: "true"
-        HIDE_TAB_COMMUNITY: "false"
-        HIDE_TAB_COURSE: "false"
-        HIDE_TAB_OTHER: "true"
-        FORCE_MINIMAL_HOME_TABS: "false"
-        MY_REMOVE_FLOATING: "true"
-        MY_REMOVE_MEMBER: "false"
-        FEED_REMOVE_COMMON_CONTAINER: "true"
-        FEED_REMOVE_LIVE: "true"
-        COURSE_REMOVE_RECOMMEND: "true"
-        COURSE_UNLOCK_PREVIEW: "true"
+  # 3. 底部导航栏与首页顶栏动态定制（原生 jq 处理，无需 JS）
+  - match: ^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic
+    actions:
+      - response_jq: >
+          if .data.bottomBarControl.tabs then
+            .data.bottomBarControl.defaultTab = "home" |
+            .data.bottomBarControl.tabs |= map(
+              (.tabType // "" | ascii_downcase) as $t |
+              (.name // .title // "" | ascii_downcase) as $n |
+              if ($t == "home" or $t == "dynamic_sports" or $t == "personal") then .
+              elif ($t | contains("mall")) or ($n | contains("商城") or contains("装备")) then
+                (if "{{{HIDE_MALL}}}" == "true" then empty else . end)
+              elif ($t | contains("prime") or contains("vip")) or ($n | contains("会员")) then
+                (if "{{{HIDE_PRIME}}}" == "true" then empty else . end)
+              elif ($t | contains("community") or contains("discover")) or ($n | contains("社区") or contains("发现")) then
+                (if "{{{HIDE_COMMUNITY}}}" == "true" then empty else . end)
+              elif ($t | contains("course")) or ($n | contains("课程") or contains("练")) then
+                (if "{{{HIDE_COURSE}}}" == "true" then empty else . end)
+              else
+                (if "{{{HIDE_OTHER_TABS}}}" == "true" then empty else . end)
+              end
+            )
+          else . end |
+          if "{{{MINIMAL_HOME_TABS}}}" == "true" then
+            .data.homeTabs = [
+              {"type":"homeRecommend","order":1,"name":"推荐","schema":"keep://homepage/homeRecommend","showInFewDays":7,"reverseSwitch":false,"default":true},
+              {"type":"homePrime","order":2,"name":"会员","schema":"keep://coursepage/homePrime","showInFewDays":7,"reverseSwitch":false,"default":false}
+            ]
+          else . end
+
+  # 4. 【我的】页面精简
+  - match: ^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$
+    actions:
+      - response_jq: >
+          (if "{{{HIDE_MY_FLOATING}}}" == "true" then .data.floatingInfo = {} else . end) |
+          (if "{{{HIDE_MY_MEMBER}}}" == "true" then del(.data.memberInfo) else . end)
+
+  # 5. 课程信息流精简
+  - match: ^https?:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/course
+    actions:
+      - response_jq: >
+          if "{{{HIDE_FEED_PROMO}}}" == "true" and .data.modules then
+            .data.modules |= map(select(.code != "homepageCommonContainer" and .code != "homepageLive"))
+          else . end
+
+  # 6. 启动页状态与课程预览解锁
+  - match: ^https?:\/\/api\.gotokeep\.com\/.*\/start
+    actions:
+      - response_jq: .data.status = true
+  - match: ^https?:\/\/api\.gotokeep\.com\/.*\/preview
+    actions:
+      - response_jq: >
+          if "{{{UNLOCK_PREVIEW}}}" == "true" then
+            (if .data.detailSections then .data.detailSections |= map(select(.sectionType != "recommendation")) else . end) |
+            (if .data.extendInfo then .data.extendInfo.startEnable = true | .data.extendInfo.hasPaid = true else . end)
+          else . end
 
 mitm:
   hostnames:
