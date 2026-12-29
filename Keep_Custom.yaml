@@ -79,7 +79,7 @@ scriptings:
   - http_response:
       name: Keep_UI_Customizer
       match: ^https?:\/\/api\.gotokeep\.com\/(athena\/v\d\/people\/my$|config\/v\d\/basic|twins\/v4\/feed\/course|.*\/(start|preview))
-      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js
+      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep.js
       max_size: -1
       timeout: 60
       body_required: true
