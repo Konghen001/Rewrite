@@ -1,0 +1,16 @@
+name: ONE去开屏广告
+description: ONE·一个开屏广告拦截
+map_locals:
+  - match: '^https?://v3\.wufazhuce\.com(?::8000)?/api/adpreloadlist/'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '{}'
+  - match: '^https?://v3\.wufazhuce\.com(?::8000)?/api/adstat/'
+    status_code: 404
+    headers:
+      Content-Type: application/json
+    body: '{}'
+mitm:
+  hostnames:
+    - v3.wufazhuce.com
