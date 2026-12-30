@@ -9,7 +9,7 @@ scriptings:
   - http_response:
       name: 澎湃-视频新闻过滤
       match: '^https://app\.thepaper\.cn/(api/appHome/homePage|appapi/contentapi/nodeCont/app/channel/getContList|appapi/ai/aiConfig/get)'
-      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/main/thepaper-clean.js
+      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/main/thepaper-clean-egern.js
       body_required: true
       max_size: 2097152
       timeout: 10
