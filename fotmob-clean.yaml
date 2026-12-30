@@ -1,0 +1,17 @@
+name: FotMob去广告
+description: 拦截 FotMob 自家 house ads 广告列表与广告图片
+map_locals:
+  - match: '^https?://pub\.fotmob\.com/prod/pub/houseads'
+    status_code: 200
+    headers:
+      Content-Type: application/json
+    body: '[]'
+  - match: '^https?://images\.fotmob\.com/image_resources/house-ads/'
+    status_code: 404
+    headers:
+      Content-Type: application/json
+    body: '{}'
+mitm:
+  hostnames:
+    - pub.fotmob.com
+    - images.fotmob.com
