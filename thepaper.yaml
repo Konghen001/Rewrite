@@ -1,0 +1,15 @@
+name: 澎湃新闻净化
+description: 过滤首页与频道信息流中的视频新闻（保留直播与图文）
+
+mitm:
+  hostnames:
+    - app.thepaper.cn
+
+scriptings:
+  - http_response:
+      name: 澎湃-视频新闻过滤
+      match: '^https://app\.thepaper\.cn/(api/appHome/homePage|appapi/contentapi/nodeCont/app/channel/getContList|appapi/ai/aiConfig/get)'
+      script_url: https://raw.githubusercontent.com/Konghen001/Rewrite/main/thepaper-clean.js
+      body_required: true
+      max_size: 2097152
+      timeout: 10
