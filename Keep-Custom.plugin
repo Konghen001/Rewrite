@@ -1,0 +1,42 @@
+#!name = Keep界面自定义精简
+#!desc = 底部菜单与广告净化，12个开关 true=隐藏 false=保留
+#!author = Konghen001
+
+[Argument]
+tab_hide_mall = switch, true, tag = 隐藏商店/商城
+tab_hide_prime = switch, true, tag = 隐藏会员
+tab_hide_community = switch, true, tag = 隐藏社区/论坛
+tab_hide_course = switch, false, tag = 隐藏课程
+tab_hide_other = switch, true, tag = 隐藏其他推广图标
+home_minimal_tabs = switch, false, tag = 简化首页顶栏
+mine_hide_floating = switch, true, tag = 隐藏我的悬浮球
+mine_hide_member = switch, false, tag = 隐藏我的会员卡
+feed_hide_promo = switch, false, tag = 隐藏课程推广
+feed_hide_live = switch, false, tag = 隐藏课程直播
+course_hide_recommend = switch, false, tag = 隐藏课程推荐
+course_unlock_preview = switch, true, tag = 解锁课程预览
+
+[Rewrite]
+^https?:\/\/api\.gotokeep\.com\/guide-webapp\/v\d\/popup\/getPopUp - reject-200
+^https?:\/\/api\.gotokeep\.com\/running\/v\d\/home\/dialog - reject-200
+^https?:\/\/api\.gotokeep\.com\/kprime\/v\d\/popups\/primeGuide - reject-200
+^https?:\/\/hc-ssp\.sm\.cn - reject-200
+^https?:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject-200
+^https?:\/\/api\.gotokeep\.com\/cauchy\/growth\/init - reject-200
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list - reject-200
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list - reject-200
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotHashtag\/list - reject-200
+^https?:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list - reject-200
+^https?:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject-200
+^https?:\/\/api\.gotokeep\.com\/ads\/v\d\/ads\/preload - reject-200
+^https?:\/\/api\.gotokeep\.com\/training\/box\/config - reject-200
+^https?:\/\/api\.gotokeep\.com\/anno\/v\d\/upgrade\/check - reject-200
+
+[Script]
+http-response ^https?:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my$ script-path=https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js, requires-body=true, timeout=30, argument={tab_hide_mall,tab_hide_prime,tab_hide_community,tab_hide_course,tab_hide_other,home_minimal_tabs,mine_hide_floating,mine_hide_member,feed_hide_promo,feed_hide_live,course_hide_recommend,course_unlock_preview}, tag=Keep-My-Page
+http-response ^https?:\/\/api\.gotokeep\.com\/config\/v\d\/basic script-path=https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js, requires-body=true, timeout=30, argument={tab_hide_mall,tab_hide_prime,tab_hide_community,tab_hide_course,tab_hide_other,home_minimal_tabs,mine_hide_floating,mine_hide_member,feed_hide_promo,feed_hide_live,course_hide_recommend,course_unlock_preview}, tag=Keep-Basic-Config
+http-response ^https?:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/course script-path=https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js, requires-body=true, timeout=30, argument={tab_hide_mall,tab_hide_prime,tab_hide_community,tab_hide_course,tab_hide_other,home_minimal_tabs,mine_hide_floating,mine_hide_member,feed_hide_promo,feed_hide_live,course_hide_recommend,course_unlock_preview}, tag=Keep-Course-Feed
+http-response ^https?:\/\/api\.gotokeep\.com\/.*\/(start|preview) script-path=https://raw.githubusercontent.com/Konghen001/Rewrite/refs/heads/main/keep_custom.js, requires-body=true, timeout=30, argument={tab_hide_mall,tab_hide_prime,tab_hide_community,tab_hide_course,tab_hide_other,home_minimal_tabs,mine_hide_floating,mine_hide_member,feed_hide_promo,feed_hide_live,course_hide_recommend,course_unlock_preview}, tag=Keep-Start-Preview
+
+[MITM]
+hostname = api.gotokeep.com, kad.gotokeep.com, hc-ssp.sm.cn
