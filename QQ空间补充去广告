@@ -1,0 +1,22 @@
+name: QQ空间去广告补充
+description: 拦截 QQ空间广告配置/素材补给域名与 shake 接口（原 Loon 本地规则与重写的 Egern 版）
+author: Konghen001
+rules:
+  - domain:
+      match: ten.sngapm.qq.com
+      policy: REJECT
+  - domain:
+      match: tianshu.gtimg.cn
+      policy: REJECT
+  - domain:
+      match: midas.gtimg.cn
+      policy: REJECT
+map_locals:
+  - match: '^https?://win\.qq\.com/business/cgi/client/shake'
+    status_code: 404
+    headers:
+      Content-Type: application/json
+    body: '{}'
+mitm:
+  hostnames:
+    - win.qq.com
