@@ -1,0 +1,56 @@
+name: xmly
+description: xmly (精简对照版)
+dns: {}
+rewrites:
+  - match: ^https?://.+ximalaya\.com/x-web-activity/signIn/getHomePageSignInInfo/
+    actions:
+      - respond:
+          status: 200
+          body: ' '
+  - match: ^https?://.+ximalaya\.com/product/promotion/v1/album/price
+    actions:
+      - respond:
+          status: 200
+          body: ' '
+  - match: ^https?://passport\.ximalaya\.com/friendship-mobile/v1/findFriendsBanner/show/
+    actions:
+      - respond:
+          status: 404
+  - match: ^https?://xdcs-collector\.ximalaya\.com/api/v1/realtime
+    actions:
+      - respond:
+          status: 404
+  - match: ^https?://adse\.wsa\.ximalaya\.com
+    actions:
+      - respond:
+          status: 404
+  - match: ^https?://adse\.ximalaya\.com
+    actions:
+      - respond:
+          status: 404
+  - match: ^https?://ad\.ximalaya\.com
+    actions:
+      - respond:
+          status: 404
+  - match: ^https?://ulogs\.umeng\.com/unify_logs
+    actions:
+      - respond:
+          status: 404
+  - match: ^https?://mobile\.ximalaya\.com/business-sale-promotion-guide-mobile-web/popup/info/
+    actions:
+      - respond:
+          status: 404
+scriptings:
+  - http_response:
+      name: xmly
+      match: ^https?://.+((ximalaya)|(xmcdn)).+(mobile-user/v2/homePage|product/detail/v1|v1/album/track/ts|mobile-playpage/track/v4/baseInfo/ts|mobile-playpage/playpage/tabs/v2|mobile-playpage/playpage/track/qualityAndEffect|mobile/download/v2/track|mobile-user-grade/decoratorV2/decorationDetails/page|mobile-album/album/plant/grass)
+      script_url: https://raw.githubusercontent.com/WeiGiegie/666/main/xmly.js
+      max_size: -1
+      timeout: 60
+      body_required: true
+mitm:
+  hostnames:
+    includes:
+      - '*.ximalaya.com'
+      - '*.xmcdn.com'
+      - ulogs.umeng.com
